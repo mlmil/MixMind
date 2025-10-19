@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MixMind - Your AI Show Director</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(180deg, #0a0515 0%, #1a0f2e 50%, #2d1b4e 100%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 5, 21, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(107, 76, 230, 0.2);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6b4ce6 0%, #00d9ff 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6b4ce6 0%, #8b5cf6 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 76, 230, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #00d9ff;
+            border: 2px solid #00d9ff;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero .tagline {
+            font-size: 28px;
+            color: #00d9ff;
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+        
+        .hero-pitch {
+            font-size: 20px;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            color: #e0e0e0;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .hero-buttons .btn {
+            font-size: 18px;
+            padding: 16px 40px;
+        }
+        
+        /* Video Section */
+        .video-section {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(107, 76, 230, 0.2);
+            border-bottom: 1px solid rgba(107, 76, 230, 0.2);
+        }
+        
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(107, 76, 230, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-placeholder {
+            text-align: center;
+            color: #a0a0a0;
+        }
+        
+        .video-placeholder svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Features Grid */
+        .features {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px 32px;
+            border-radius: 16px;
+            border: 1px solid rgba(107, 76, 230, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 217, 255, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #00d9ff;
+        }
+        
+        .feature-card p {
+            color: #c0c0c0;
+            line-height: 1.7;
+        }
+        
+        /* Use Cases */
+        .use-cases {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .use-case {
+            margin-bottom: 60px;
+            padding: 40px;
+            background: rgba(107, 76, 230, 0.05);
+            border-radius: 16px;
+            border-left: 4px solid #00d9ff;
+        }
+        
+        .use-case h3 {
+            font-size: 28px;
+            color: #00d9ff;
+            margin-bottom: 20px;
+        }
+        
+        .use-case p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+        
+        /* Pitch Sections */
+        .pitch-section {
+            padding: 80px 0;
+        }
+        
+        .pitch-box {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(107, 76, 230, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(107, 76, 230, 0.3);
+        }
+        
+        .pitch-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00d9ff;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .pitch-box p {
+            font-size: 20px;
+            line-height: 1.9;
+            color: #f0f0f0;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(107, 76, 230, 0.15) 0%, rgba(0, 217, 255, 0.15) 100%);
+        }
+        
+        .cta-section h2 {
+            font-size: 48px;
+            margin-bottom: 30px;
+        }
+        
+        .cta-section p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            color: #c0c0c0;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(107, 76, 230, 0.2);
+            text-align: center;
+        }
+        
+        footer p {
+            color: #808080;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .social-links a {
+            color: #00d9ff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ffffff;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero .tagline {
+                font-size: 20px;
+            }
+            
+            .hero-pitch {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .nav-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">M</div>
+                <span>MixMind</span>
+            </div>
+            <div class="nav-buttons">
+                <a href="#features" class="btn btn-secondary">Features</a>
+                <a href="#download" class="btn btn-primary">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Control Any Sound System</h1>
+            <p class="tagline">Just Ask. MixMind Does the Rest.</p>
+            <p class="hero-pitch">
+                If there's a mixer, MixMind can control it. Weddings. Graduations. Corporate events. Concerts. Worship services. Conferences. Anywhere there's a PA system, MixMind gives you intelligent voice control. Just say "bring up the podium mic" or "add reverb to the vocalist" or "fade the music under the speech" - and it happens instantly. No apps to learn. No complex menus. And for music venues with repeating shows, MixMind adds AI-powered music recognition that learns your style and automates your entire production. From one-time events to weekly shows, MixMind makes professional sound effortless.
+            </p>
+            <div class="hero-buttons">
+                <a href="#download" class="btn btn-primary">Start Free Trial</a>
+                <a href="#demo" class="btn btn-secondary">Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Demo Section -->
+    <section class="video-section" id="demo">
+        <div class="container">
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <h3>Product Demo Video</h3>
+                    <p>See MixMind in action</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Everything You Need</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎚️</div>
+                    <h3>Universal Mixer Control</h3>
+                    <p>Any PA system, any mixer - Behringer, Allen & Heath, Yamaha, Soundcraft. Whether it's a school auditorium or a concert hall, MixMind speaks its language.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Voice Control Everything</h3>
+                    <p>"Bring up the podium mic." "Add reverb to the speaker." "Duck the music." Natural voice commands for instant control - no technical training required.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎵</div>
+                    <h3>Music Intelligence (Pro)</h3>
+                    <p>For venues with repeating shows: automatic song recognition, structure analysis, and intelligent mix automation. The system that learns your style.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Lighting Control (Pro)</h3>
+                    <p>DMX, Art-Net, and sACN lighting control. From simple house lights to complex stage productions - all with voice commands.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Works On Any Device</h3>
+                    <p>iPhone, iPad, Android, Mac, Windows - use whatever you have. One purchase works everywhere. No expensive dedicated hardware.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>All AI runs on your device. No internet required. Your events and settings stay completely private. Works perfectly offline.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="use-cases">
+        <div class="container">
+            <h2 class="section-title">Works Anywhere There's a Mixer</h2>
+            
+            <div class="use-case">
+                <h3>🎓 School Events & Graduations</h3>
+                <p>"Bring up the principal's microphone. Lower the background music. Increase the volume for the speech. When they're done, bring the music back up." Perfect for auditoriums, gyms, and any school event where volunteers run sound.</p>
+            </div>
+            
+            <div class="use-case">
+                <h3>💼 Corporate Events & Conferences</h3>
+                <p>"Set the presenter mic to comfortable speaking level. Duck the music when anyone speaks. Bring up the panel mics. Keep the house music at background level during breaks." Professional results without a professional AV team.</p>
+            </div>
+            
+            <div class="use-case">
+                <h3>💒 Weddings & Special Events</h3>
+                <p>"Fade in the processional music. Bring up the officiant's mic. Lower music during vows. Start the reception music. Boost the DJ booth for announcements." Make every moment perfect without technical stress.</p>
+            </div>
+            
+            <div class="use-case">
+                <h3>🙏 Houses of Worship</h3>
+                <p>"Load the Sunday morning setup. Bring up the pastor's mic. Balance the worship band. Add warmth to the vocals. Set house lights to evening blue." With Pro features: automatic song recognition and mix adjustment.</p>
+            </div>
+            
+            <div class="use-case">
+                <h3>🎸 Music Venues & Concerts</h3>
+                <p>"Load the headliner's profile. When the chorus hits, pump the guitars and trigger the lights. Smoke on the drop. Auto-duck backing tracks." With Pro: music intelligence that learns and anticipates every moment.</p>
+            </div>
+            
+            <div class="use-case">
+                <h3>🎙️ Podcasts & Content Creation</h3>
+                <p>"Balance all mics to -6dB. Add compression and a noise gate. Duck game audio when I talk. Trigger the donation alert." Professional streaming audio made simple.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tiers -->
+    <section class="pitch-section">
+        <div class="container">
+            <h2 class="section-title">Choose Your Version</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; margin-top: 60px;">
+                <div class="pitch-box">
+                    <div class="pitch-label">MixMind Standard</div>
+                    <h3 style="font-size: 32px; margin-bottom: 20px; color: #00d9ff;">For Any Event</h3>
+                    <p style="margin-bottom: 30px;">
+                        Voice control for any mixer and PA system. Perfect for graduations, weddings, corporate events, conferences, and one-time productions. No learning curve - just natural voice commands. Works with all major mixer brands. Runs on any device. Complete privacy with local AI processing.
+                    </p>
+                    <p style="font-size: 28px; font-weight: 700; color: #ffffff; margin-bottom: 10px;">$19/month</p>
+                    <p style="font-size: 16px; color: #a0a0a0;">or $190/year</p>
+                </div>
+                
+                <div class="pitch-box" style="border-color: #00d9ff; box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);">
+                    <div class="pitch-label">MixMind Pro</div>
+                    <h3 style="font-size: 32px; margin-bottom: 20px; color: #00d9ff;">For Music Venues</h3>
+                    <p style="margin-bottom: 30px;">
+                        Everything in Standard PLUS music intelligence for venues with repeating shows. Real-time song recognition, automatic mix adjustments based on song structure, intelligent lighting control (DMX/Art-Net/sACN), smart FX triggering, and AI that learns your style. Perfect for worship, live music venues, clubs, and regular productions.
+                    </p>
+                    <p style="font-size: 28px; font-weight: 700; color: #ffffff; margin-bottom: 10px;">$39/month</p>
+                    <p style="font-size: 16px; color: #a0a0a0;">or $390/year</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Store Pitch -->
+    <section class="pitch-section" style="padding-top: 40px;">
+        <div class="container">
+            <div class="pitch-box">
+                <div class="pitch-label">The Universal Solution</div>
+                <p>
+                    MixMind works anywhere there's a PA system - from school gymnasiums to concert halls, wedding venues to conference centers. Voice control for any mixer (Behringer, Allen & Heath, Yamaha, Soundcraft) means volunteers can run professional sound at graduations, corporate events can happen without expensive AV crews, and wedding planners don't need audio engineers. For music venues, churches, and clubs with repeating shows, MixMind Pro adds music intelligence that recognizes songs, analyzes structure, and automatically adjusts your mix and lighting in real-time. With local AI processing, everything runs on your device for zero latency and complete privacy. One app. Any event. Professional results.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="download">
+        <div class="container">
+            <h2>Ready For Effortless Sound Control?</h2>
+            <p>Start your free 30-day trial - try both Standard and Pro. No credit card required.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Download for iOS</a>
+                <a href="#" class="btn btn-primary">Download for Android</a>
+                <a href="#" class="btn btn-secondary">Mac & Windows</a>
+            </div>
+            <p style="margin-top: 30px; color: #a0a0a0; font-size: 16px;">
+                Works with: Behringer X-Air • Allen & Heath • Yamaha • Soundcraft • Midas • PreSonus • Mackie
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <p>&copy; 2025 MixMind. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 14px;">
+                <a href="#" style="color: #00d9ff; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+                <a href="#" style="color: #00d9ff; text-decoration: none; margin: 0 10px;">Terms of Service</a>
+                <a href="#" style="color: #00d9ff; text-decoration: none; margin: 0 10px;">Contact</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
